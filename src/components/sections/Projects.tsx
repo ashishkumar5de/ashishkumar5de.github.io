@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react"
-import { motion } from "framer-motion"
 
 import { Github } from "@/components/icons/BrandIcons"
 import { Section } from "@/components/common/Section"

@@ -1,11 +1,10 @@
-import { ArrowDown, Terminal as TerminalIcon, Code, Database, Cpu } from "lucide-react"
+import { ArrowDown, Terminal as TerminalIcon, Database, Cpu } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Github, Linkedin } from "@/components/icons/BrandIcons"
-import { fadeUp as item, staggerContainer as container } from "@/lib/motion"
 import { profile } from "@/data/profile"
 
 const TypewriterText = ({ text, delay = 0 }: { text: string, delay?: number }) => {
@@ -13,7 +12,7 @@ const TypewriterText = ({ text, delay = 0 }: { text: string, delay?: number }) =
   
   useEffect(() => {
     let i = 0
-    let intervalId: NodeJS.Timeout
+    let intervalId: ReturnType<typeof setInterval>
 
     const timerId = setTimeout(() => {
       intervalId = setInterval(() => {

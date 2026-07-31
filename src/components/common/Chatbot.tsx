@@ -1,23 +1,43 @@
 import { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Bot, X, Send, Sparkles } from "lucide-react"
+import { Bot, X, Send, Sparkles, Loader2 } from "lucide-react"
+import { GoogleGenAI } from "@google/genai"
 
 import { Button } from "@/components/ui/button"
+import { profile } from "@/data/profile"
+import { skillGroups } from "@/data/skills"
 
-const MOCK_RESPONSES: Record<string, string> = {
-  "hello": "Hi there! I'm an AI assistant trained on Ashish's resume. How can I help you?",
-  "skills": "Ashish specializes in Data Engineering, GCP, Snowflake, Airflow, and GenAI frameworks like Salesforce Agentforce.",
-  "projects": "His recent projects include the 'GenAI Data Observability Agent' built with dbt and Gemini.",
-  "experience": "He has over 8+ years of experience as a Senior AI Data Engineer, building scalable cloud-native ETL/ELT pipelines and GenAI architectures.",
-  "default": "That's an interesting question! I'm just a simple mock bot for now, but Ashish would love to discuss this with you directly via email."
-}
+// Initialize Gemini Client
+const ai = new GoogleGenAI({
+  apiKey: import.meta.env.VITE_GEMINI_API_KEY || "dummy",
+})
+
+const SYSTEM_INSTRUCTION = `
+You are the AI Copilot for Ashish Kumar's portfolio website. 
+You act as a helpful recruiter assistant, answering questions about Ashish's experience, skills, and projects based on his resume.
+
+Profile:
+- Name: ${profile.name}
+- Title: ${profile.title}
+- Summary: ${profile.summary}
+- Skills: ${skillGroups.map((s: any) => s.category + ": " + s.skills.join(", ")).join("; ")}
+
+Guidelines:
+- Keep answers concise (1-3 sentences maximum).
+- Be polite and professional.
+- Do not make up information that isn't provided above.
+- If asked something unrelated, politely steer the conversation back to Ashish's professional background.
+`
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false)
-  const [messages, setMessages] = useState<{role: 'user' | 'bot', content: string}[]>([
-    { role: 'bot', content: 'Hi! I am the portfolio AI Copilot. Ask me anything about Ashish\'s experience!' }
+  const [messages, setMessages] = useState<{role: 'user' | 'model', content: string}[]>([
+    { role: 'model', content: "Hi! I am the portfolio AI Copilot. Ask me anything about Ashish's experience!" }
   ])
   const [input, setInput] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -26,27 +46,47 @@ export function Chatbot() {
     }
   }, [messages, isOpen])
 
-  const handleSend = () => {
-    if (!input.trim()) return
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return
+    
+    if (!import.meta.env.VITE_GEMINI_API_KEY) {
+      setError("Please configure VITE_GEMINI_API_KEY in .env.local to use the real AI.")
+      return
+    }
 
     const userMsg = input.trim()
     setMessages(prev => [...prev, { role: 'user', content: userMsg }])
     setInput("")
+    setIsLoading(true)
+    setError(null)
 
-    // Mock AI response
-    setTimeout(() => {
-      const lowerInput = userMsg.toLowerCase()
-      let response = MOCK_RESPONSES["default"]
+    try {
+      // Build conversation history for context
+      const contents = messages.slice(1).map(msg => ({
+        role: msg.role === 'model' ? 'model' : 'user',
+        parts: [{ text: msg.content }]
+      }))
       
-      for (const key of Object.keys(MOCK_RESPONSES)) {
-        if (lowerInput.includes(key) && key !== "default") {
-          response = MOCK_RESPONSES[key]
-          break
-        }
-      }
+      contents.push({ role: 'user', parts: [{ text: userMsg }] })
 
-      setMessages(prev => [...prev, { role: 'bot', content: response }])
-    }, 600)
+      const response = await ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: contents,
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          temperature: 0.3,
+        }
+      })
+
+      if (response.text) {
+        setMessages(prev => [...prev, { role: 'model', content: response.text || "" }])
+      }
+    } catch (err: any) {
+      console.error("Gemini API Error:", err)
+      setError("Failed to connect to the AI. Please check your API key.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -86,7 +126,7 @@ export function Chatbot() {
                 </div>
                 <div>
                   <h3 className="font-display text-sm font-semibold text-foreground">AI Copilot</h3>
-                  <p className="text-xs text-accent">Online</p>
+                  <p className="text-xs text-accent">Powered by Gemini</p>
                 </div>
               </div>
               <button
@@ -105,7 +145,7 @@ export function Chatbot() {
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${
+                    className={`max-w-[85%] rounded-2xl px-4 py-2 text-sm ${
                       msg.role === 'user'
                         ? 'bg-accent text-accent-foreground rounded-tr-sm'
                         : 'bg-white/5 border border-border/50 text-foreground rounded-tl-sm'
@@ -115,6 +155,21 @@ export function Chatbot() {
                   </div>
                 </div>
               ))}
+              {isLoading && (
+                <div className="flex justify-start">
+                  <div className="bg-white/5 border border-border/50 text-foreground rounded-2xl rounded-tl-sm px-4 py-2 text-sm flex items-center gap-2">
+                    <Loader2 className="size-4 animate-spin text-accent" />
+                    <span>Thinking...</span>
+                  </div>
+                </div>
+              )}
+              {error && (
+                <div className="flex justify-center mt-2">
+                  <span className="text-xs text-red-400 bg-red-400/10 px-3 py-1 rounded-full border border-red-400/20">
+                    {error}
+                  </span>
+                </div>
+              )}
               <div ref={messagesEndRef} />
             </div>
 
@@ -124,15 +179,20 @@ export function Chatbot() {
                 <input
                   type="text"
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
+                  onChange={(e) => {
+                    setInput(e.target.value)
+                    setError(null)
+                  }}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                   placeholder="Ask about my experience..."
-                  className="flex-1 rounded-full border border-border/50 bg-white/5 px-4 py-2 text-sm text-foreground outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/50 transition-all"
+                  disabled={isLoading}
+                  className="flex-1 rounded-full border border-border/50 bg-white/5 px-4 py-2 text-sm text-foreground outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/50 transition-all disabled:opacity-50"
                 />
                 <Button
                   size="icon"
                   onClick={handleSend}
-                  className="size-9 rounded-full bg-accent text-accent-foreground hover:bg-accent/90"
+                  disabled={isLoading}
+                  className="size-9 rounded-full bg-accent text-accent-foreground hover:bg-accent/90 disabled:opacity-50"
                 >
                   <Send className="size-4" />
                 </Button>
