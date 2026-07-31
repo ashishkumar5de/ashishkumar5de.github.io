@@ -2,6 +2,14 @@ import type { Project } from "@/types/portfolio"
 
 export const projects: Project[] = [
   {
+    name: "GenAI Data Observability Agent",
+    description:
+      "An intelligent Python co-pilot that monitors dbt pipelines, detects data anomalies in DuckDB, and uses the Gemini LLM to generate plain-English root cause analyses and SQL fixes.",
+    tags: ["Python", "dbt", "DuckDB", "Generative AI", "Gemini"],
+    featured: true,
+    repo: "https://github.com/ashishkumar5de/dbt-genai-copilot",
+  },
+  {
     name: "Duckle",
     description:
       "Local-first ETL/ELT studio — a drag-and-drop visual pipeline designer that compiles to SQL and runs on DuckDB. Tiny desktop app, no servers, git-friendly workspaces.",

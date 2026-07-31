@@ -39,13 +39,18 @@ export function About() {
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
           {pillars.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 0.08}>
-              <Card className="h-full transition-colors hover:border-accent/40">
-                <CardContent className="p-6">
-                  <div className="mb-4 grid size-11 place-items-center rounded-lg bg-accent/10 text-accent">
+              <Card className="h-full relative overflow-hidden bg-transparent border-0 group transition-all duration-500 hover:-translate-y-1">
+                <div className="absolute inset-0 glass opacity-100 group-hover:bg-white/5 transition-colors duration-500 z-0"></div>
+                
+                {/* Glowing border effect on hover */}
+                <div className="absolute inset-0 border border-transparent group-hover:border-accent/30 rounded-xl transition-colors duration-500 z-10 pointer-events-none"></div>
+
+                <CardContent className="p-6 relative z-20">
+                  <div className="mb-4 grid size-11 place-items-center rounded-lg bg-background/50 border border-border/50 text-accent group-hover:bg-accent/10 group-hover:scale-110 transition-all duration-300 shadow-[0_0_10px_rgba(0,255,255,0.1)] group-hover:shadow-[0_0_20px_rgba(0,255,255,0.3)]">
                     <pillar.icon className="size-5" />
                   </div>
-                  <h3 className="font-display text-base font-semibold">{pillar.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <h3 className="font-display text-base font-semibold text-foreground group-hover:text-accent transition-colors duration-300">{pillar.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground group-hover:text-foreground/90 transition-colors">
                     {pillar.body}
                   </p>
                 </CardContent>

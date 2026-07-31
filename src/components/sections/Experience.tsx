@@ -2,6 +2,7 @@ import { Briefcase } from "lucide-react"
 
 import { Section } from "@/components/common/Section"
 import { Reveal } from "@/components/common/Reveal"
+import { TiltCard } from "@/components/common/TiltCard"
 import { Badge } from "@/components/ui/badge"
 import { experience } from "@/data/experience"
 
@@ -20,44 +21,48 @@ export function Experience() {
         />
         <ol className="space-y-10">
           {experience.map((job, i) => (
-            <li key={`${job.company}-${job.start}`} className="relative pl-12 sm:pl-16">
+            <li key={`${job.company}-${job.start}`} className="relative pl-12 sm:pl-16 group">
               <Reveal delay={i * 0.05}>
                 <span
                   className={
-                    "absolute left-0 top-1 grid size-8 place-items-center rounded-full border sm:size-10 " +
+                    "absolute left-0 top-1 grid size-8 place-items-center rounded-full border sm:size-10 transition-transform duration-300 group-hover:scale-110 " +
                     (job.current
-                      ? "border-accent bg-accent/10 text-accent"
+                      ? "border-accent bg-accent/20 text-accent shadow-[0_0_15px_rgba(0,255,255,0.3)]"
                       : "border-border bg-background text-muted-foreground")
                   }
                 >
                   <Briefcase className="size-4" />
                 </span>
 
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-display text-lg font-semibold">
-                    {job.role}{" "}
-                    <span className="text-accent">@ {job.company}</span>
-                  </h3>
-                  <span className="font-mono text-xs text-muted-foreground">{job.period}</span>
-                </div>
-                <p className="mt-0.5 text-sm text-muted-foreground">{job.location}</p>
+                <TiltCard>
+                  <div className="glass p-6 rounded-2xl h-full transition-all duration-300 group-hover:shadow-[0_8px_30px_rgba(0,255,255,0.05)] hover:border-accent/30">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="font-display text-lg font-semibold text-foreground">
+                        {job.role}{" "}
+                        <span className="text-accent drop-shadow-sm">@ {job.company}</span>
+                      </h3>
+                      <span className="font-mono text-xs text-accent/80">{job.period}</span>
+                    </div>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{job.location}</p>
 
-                <ul className="mt-4 space-y-2">
-                  {job.highlights.map((h, idx) => (
-                    <li key={idx} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent/60" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
+                    <ul className="mt-5 space-y-3">
+                      {job.highlights.map((h, idx) => (
+                        <li key={idx} className="flex gap-3 text-sm leading-relaxed text-muted-foreground group/item">
+                          <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent/40 transition-colors group-hover/item:bg-accent" />
+                          <span className="group-hover/item:text-foreground/90 transition-colors">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {job.stack.map((tech) => (
-                    <Badge key={tech} variant="outline" className="font-mono">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {job.stack.map((tech) => (
+                        <Badge key={tech} variant="outline" className="font-mono bg-background/50 border-border/50 hover:border-accent/50 transition-colors">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </TiltCard>
               </Reveal>
             </li>
           ))}

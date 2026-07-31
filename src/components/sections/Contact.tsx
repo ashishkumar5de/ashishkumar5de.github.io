@@ -17,8 +17,8 @@ export function Contact() {
     <section id="contact" className="scroll-mt-20 py-20 sm:py-28">
       <div className="container">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center sm:px-12">
-            <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" aria-hidden />
+          <div className="relative overflow-hidden rounded-3xl border border-transparent glass px-6 py-16 text-center sm:px-12 group transition-colors duration-500 hover:border-accent/30 shadow-[0_0_50px_rgba(0,255,255,0.03)] hover:shadow-[0_0_50px_rgba(0,255,255,0.08)]">
+            <div className="pointer-events-none absolute inset-0 grid-bg opacity-30 group-hover:opacity-50 transition-opacity duration-500" aria-hidden />
             <div className="relative mx-auto max-w-2xl">
               <p className="mb-3 font-mono text-sm font-medium text-accent">Contact</p>
               <h2 className="text-3xl font-bold text-balance sm:text-4xl">
@@ -49,14 +49,14 @@ export function Contact() {
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="group flex items-center gap-3 bg-background p-4 text-left transition-colors hover:bg-secondary"
+                    className="group/link flex items-center gap-3 bg-background/50 p-4 text-left transition-all hover:bg-white/5"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-background border border-border/50 text-accent group-hover/link:bg-accent/10 group-hover/link:scale-110 transition-all duration-300">
                       <c.icon className="size-5" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs text-muted-foreground">{c.label}</span>
-                      <span className="block truncate text-sm font-medium group-hover:text-accent">
+                      <span className="block text-xs text-muted-foreground group-hover/link:text-accent/80 transition-colors">{c.label}</span>
+                      <span className="block truncate text-sm font-medium group-hover/link:text-accent transition-colors">
                         {c.value}
                       </span>
                     </span>

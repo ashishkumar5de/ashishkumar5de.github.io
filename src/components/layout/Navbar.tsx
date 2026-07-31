@@ -31,20 +31,20 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
         scrolled
-          ? "border-b border-border bg-background/80 backdrop-blur-md"
-          : "border-b border-transparent"
+          ? "border-b border-accent/20 glass shadow-[0_4px_30px_rgba(0,255,255,0.05)]"
+          : "border-b border-transparent bg-transparent"
       )}
     >
       <nav className="container flex h-16 items-center justify-between">
         <a
           href="#home"
-          className="font-display text-lg font-bold tracking-tight"
+          className="font-display text-xl font-bold tracking-tight transition-transform hover:scale-105"
           aria-label={`${profile.name} — home`}
         >
           {initials}
-          <span className="text-accent">.</span>
+          <span className="text-accent drop-shadow-[0_0_8px_rgba(var(--accent),0.8)]">.</span>
         </a>
 
         <div className="hidden items-center gap-1 md:flex">
