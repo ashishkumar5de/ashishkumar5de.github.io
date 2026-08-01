@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Menu, X } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -15,6 +15,13 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useActiveSection(sectionIds)
+
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  })
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -37,6 +44,10 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent"
       )}
     >
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-to-r from-accent/50 to-accent"
+        style={{ scaleX }}
+      />
       <nav className="container flex h-16 items-center justify-between">
         <a
           href="#home"

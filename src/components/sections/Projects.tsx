@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, BrainCircuit, Database, Workflow } from "lucide-react"
 
 import { Github } from "@/components/icons/BrandIcons"
 import { Section } from "@/components/common/Section"
@@ -30,7 +30,14 @@ export function Projects() {
 
                 <CardContent className="flex flex-1 flex-col p-6 z-20 relative">
                   <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display text-xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
+                    <h3 className="flex items-center gap-2 font-display text-xl font-bold text-foreground group-hover:text-accent transition-colors duration-300">
+                      {project.tags.some(t => ["GenAI", "Gemini", "LLM", "RAG", "Generative AI"].includes(t)) ? (
+                        <BrainCircuit className="size-5 text-accent" />
+                      ) : project.tags.some(t => ["ETL", "DuckDB", "Snowflake"].includes(t)) ? (
+                        <Database className="size-5 text-accent" />
+                      ) : (
+                        <Workflow className="size-5 text-accent" />
+                      )}
                       {project.name}
                     </h3>
                     {project.featured && (

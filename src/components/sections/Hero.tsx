@@ -1,4 +1,4 @@
-import { ArrowDown, Terminal as TerminalIcon, Database, Cpu } from "lucide-react"
+import { ArrowDown, Terminal as TerminalIcon, Database, Cpu, BrainCircuit, Network, Cloud } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 
@@ -47,18 +47,25 @@ export function Hero() {
       
       {/* Parallax Background Elements */}
       <motion.div 
-        animate={{ y: [0, -20, 0], opacity: [0.3, 0.5, 0.3] }}
+        animate={{ y: [0, -20, 0], x: [0, 10, 0], opacity: [0.2, 0.4, 0.2] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 text-accent/20"
+        className="absolute top-1/4 left-[15%] text-accent/20"
       >
-        <Database size={120} />
+        <Database size={100} />
       </motion.div>
       <motion.div 
-        animate={{ y: [0, 30, 0], opacity: [0.2, 0.4, 0.2] }}
+        animate={{ y: [0, 30, 0], x: [0, -15, 0], opacity: [0.2, 0.5, 0.2] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-1/4 right-1/4 text-accent/20"
+        className="absolute bottom-1/4 right-[15%] text-accent/20"
       >
-        <Cpu size={160} />
+        <BrainCircuit size={140} />
+      </motion.div>
+      <motion.div 
+        animate={{ y: [0, -15, 0], opacity: [0.1, 0.3, 0.1] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        className="absolute top-1/3 right-[30%] text-accent/20"
+      >
+        <Network size={80} />
       </motion.div>
 
       <div className="container relative z-10 w-full max-w-4xl mx-auto">
@@ -77,7 +84,7 @@ export function Hero() {
             </div>
             <div className="ml-4 flex items-center gap-2 text-xs font-mono text-muted-foreground">
               <TerminalIcon size={14} />
-              <span>guest@portfolio ~ /usr/bin/profile</span>
+              <span>guest@data-platform ~ /usr/bin/profile</span>
             </div>
           </div>
 
@@ -99,7 +106,7 @@ export function Hero() {
             </div>
 
             <div className="text-muted-foreground mb-1">
-              $ <span className="text-accent">whoami</span>
+              $ <span className="text-accent">gcloud auth list</span>
             </div>
             <div className="text-foreground mb-4 font-display text-3xl sm:text-4xl font-bold tracking-tight">
               <TypewriterText text={profile.name} delay={500} />
@@ -107,14 +114,14 @@ export function Hero() {
             </div>
 
             <div className="text-muted-foreground mb-1">
-              $ <span className="text-accent">cat role.txt</span>
+              $ <span className="text-accent">dbt debug --profile data_engineer</span>
             </div>
             <div className="text-foreground mb-4 text-xl">
               <TypewriterText text={profile.title} delay={1500} />
             </div>
 
             <div className="text-muted-foreground mb-1">
-              $ <span className="text-accent">cat ./about.md</span>
+              $ <span className="text-accent">python -m ai_pipeline --target production</span>
             </div>
             <div className="text-muted-foreground mb-8 max-w-2xl h-[48px]">
               <TypewriterText text={profile.shortBio} delay={2500} />

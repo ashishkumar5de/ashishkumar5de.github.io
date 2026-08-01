@@ -9,6 +9,7 @@ import { Projects } from "@/components/sections/Projects"
 import { Education } from "@/components/sections/Education"
 import { Contact } from "@/components/sections/Contact"
 import { Chatbot } from "@/components/common/Chatbot"
+import { CustomCursor } from "@/components/common/CustomCursor"
 
 function App() {
   return (
@@ -21,6 +22,9 @@ function App() {
           <div className="absolute top-1/3 left-[10%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] mix-blend-screen" />
           <div className="absolute bottom-1/4 right-[5%] w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-[150px] mix-blend-screen" />
         </div>
+        
+        <CustomCursor />
+
         <div className="relative z-10 flex flex-col min-h-screen">
           <Navbar />
           <main className="flex-grow">

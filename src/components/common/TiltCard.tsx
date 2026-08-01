@@ -12,6 +12,10 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = "" }) 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
+  // For the spotlight effect
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
   const mouseXSpring = useSpring(x, { stiffness: 300, damping: 20 });
   const mouseYSpring = useSpring(y, { stiffness: 300, damping: 20 });
 
@@ -26,14 +30,16 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = "" }) 
     const width = rect.width;
     const height = rect.height;
 
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
+    const localX = e.clientX - rect.left;
+    const localY = e.clientY - rect.top;
 
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
+    const xPct = localX / width - 0.5;
+    const yPct = localY / height - 0.5;
 
     x.set(xPct);
     y.set(yPct);
+    mouseX.set(localX);
+    mouseY.set(localY);
   };
 
   const handleMouseLeave = () => {
@@ -51,9 +57,19 @@ export const TiltCard: React.FC<TiltCardProps> = ({ children, className = "" }) 
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className={`relative w-full perspective-1000 ${className}`}
+      className={`relative w-full perspective-1000 group ${className}`}
     >
-      <div style={{ transform: "translateZ(30px)" }} className="h-full w-full">
+      <div style={{ transform: "translateZ(30px)" }} className="h-full w-full relative">
+        <motion.div
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100 mix-blend-screen"
+          style={{
+            background: useTransform(
+              [mouseX, mouseY],
+              ([x, y]) =>
+                `radial-gradient(600px circle at ${x}px ${y}px, rgba(0, 255, 255, 0.1), transparent 40%)`
+            )
+          }}
+        />
         {children}
       </div>
     </motion.div>
