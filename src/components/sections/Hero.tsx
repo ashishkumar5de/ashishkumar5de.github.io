@@ -1,4 +1,4 @@
-import { ArrowDown, Terminal as TerminalIcon, Database, Cpu, BrainCircuit, Network, Cloud } from "lucide-react"
+import { ArrowDown, Terminal as TerminalIcon, Database, BrainCircuit, Network } from "lucide-react"
 import { motion } from "framer-motion"
 import { useState, useEffect } from "react"
 
